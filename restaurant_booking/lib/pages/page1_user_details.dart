@@ -17,7 +17,7 @@ class _Page1UserDetailsState extends State<Page1UserDetails> {
   final _addressController = TextEditingController();
   final _phoneController = TextEditingController();
   final _emailController = TextEditingController();
-  
+
   bool _showUserInfo = false;
 
   @override
@@ -50,7 +50,10 @@ class _Page1UserDetailsState extends State<Page1UserDetails> {
       initialTime: initialTime,
     );
     if (picked != null) {
-      final customTime = model.TimeOfDay(hour: picked.hour, minute: picked.minute);
+      final customTime = model.TimeOfDay(
+        hour: picked.hour,
+        minute: picked.minute,
+      );
       if (type == 'reservation') {
         provider.updateReservationTime(customTime);
       } else if (type == 'start') {
@@ -65,9 +68,17 @@ class _Page1UserDetailsState extends State<Page1UserDetails> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: const Text('Restaurant Booking'),
+        title: const Text('Selera Impian'),
         backgroundColor: Colors.orange[700],
         foregroundColor: Colors.white,
+        actions: [
+          IconButton(
+            icon: const Icon(Icons.home),
+            onPressed: () {
+              Navigator.pushNamedAndRemoveUntil(context, '/', (route) => false);
+            },
+          ),
+        ],
       ),
       body: Consumer<BookingProvider>(
         builder: (context, provider, child) {
@@ -81,12 +92,12 @@ class _Page1UserDetailsState extends State<Page1UserDetails> {
                   Text(
                     'User Details',
                     style: Theme.of(context).textTheme.headlineSmall?.copyWith(
-                          fontWeight: FontWeight.bold,
-                          color: Colors.orange[700],
-                        ),
+                      fontWeight: FontWeight.bold,
+                      color: Colors.orange[700],
+                    ),
                   ),
                   const SizedBox(height: 20),
-                  
+
                   TextFormField(
                     controller: _nameController,
                     decoration: const InputDecoration(
@@ -106,7 +117,7 @@ class _Page1UserDetailsState extends State<Page1UserDetails> {
                     onChanged: provider.updateName,
                   ),
                   const SizedBox(height: 16),
-                  
+
                   TextFormField(
                     controller: _addressController,
                     decoration: const InputDecoration(
@@ -127,7 +138,7 @@ class _Page1UserDetailsState extends State<Page1UserDetails> {
                     onChanged: provider.updateAddress,
                   ),
                   const SizedBox(height: 16),
-                  
+
                   TextFormField(
                     controller: _phoneController,
                     decoration: const InputDecoration(
@@ -148,7 +159,7 @@ class _Page1UserDetailsState extends State<Page1UserDetails> {
                     onChanged: provider.updatePhoneNumber,
                   ),
                   const SizedBox(height: 16),
-                  
+
                   TextFormField(
                     controller: _emailController,
                     decoration: const InputDecoration(
@@ -161,7 +172,9 @@ class _Page1UserDetailsState extends State<Page1UserDetails> {
                       if (value == null || value.isEmpty) {
                         return 'Please enter your email';
                       }
-                      if (!RegExp(r'^[\w-\.]+@([\w-]+\.)+[\w-]{2,4}$').hasMatch(value)) {
+                      if (!RegExp(
+                        r'^[\w-\.]+@([\w-]+\.)+[\w-]{2,4}$',
+                      ).hasMatch(value)) {
                         return 'Please enter a valid email address';
                       }
                       return null;
@@ -169,20 +182,22 @@ class _Page1UserDetailsState extends State<Page1UserDetails> {
                     onChanged: provider.updateEmail,
                   ),
                   const SizedBox(height: 24),
-                  
+
                   Text(
                     'Reservation Details',
                     style: Theme.of(context).textTheme.titleLarge?.copyWith(
-                          fontWeight: FontWeight.bold,
-                        ),
+                      fontWeight: FontWeight.bold,
+                    ),
                   ),
                   const SizedBox(height: 16),
-                  
+
                   ListTile(
                     title: const Text('Reservation Date'),
                     subtitle: Text(
                       provider.bookingData.reservationDate != null
-                          ? DateFormat('MMMM dd, yyyy').format(provider.bookingData.reservationDate!)
+                          ? DateFormat(
+                              'MMMM dd, yyyy',
+                            ).format(provider.bookingData.reservationDate!)
                           : 'Not selected',
                     ),
                     trailing: const Icon(Icons.calendar_today),
@@ -193,11 +208,12 @@ class _Page1UserDetailsState extends State<Page1UserDetails> {
                     onTap: () => _selectDate(context),
                   ),
                   const SizedBox(height: 12),
-                  
+
                   ListTile(
                     title: const Text('Reservation Time'),
                     subtitle: Text(
-                      provider.bookingData.reservationTime?.toString() ?? 'Not selected',
+                      provider.bookingData.reservationTime?.toString() ??
+                          'Not selected',
                     ),
                     trailing: const Icon(Icons.access_time),
                     tileColor: Colors.grey[100],
@@ -207,11 +223,12 @@ class _Page1UserDetailsState extends State<Page1UserDetails> {
                     onTap: () => _selectTime(context, 'reservation'),
                   ),
                   const SizedBox(height: 16),
-                  
+
                   ListTile(
                     title: const Text('Dine-in Start Time'),
                     subtitle: Text(
-                      provider.bookingData.dineInStartTime?.toString() ?? 'Not selected',
+                      provider.bookingData.dineInStartTime?.toString() ??
+                          'Not selected',
                     ),
                     trailing: const Icon(Icons.access_time),
                     tileColor: Colors.grey[100],
@@ -221,11 +238,12 @@ class _Page1UserDetailsState extends State<Page1UserDetails> {
                     onTap: () => _selectTime(context, 'start'),
                   ),
                   const SizedBox(height: 12),
-                  
+
                   ListTile(
                     title: const Text('Dine-in End Time'),
                     subtitle: Text(
-                      provider.bookingData.dineInEndTime?.toString() ?? 'Not selected',
+                      provider.bookingData.dineInEndTime?.toString() ??
+                          'Not selected',
                     ),
                     trailing: const Icon(Icons.access_time),
                     tileColor: Colors.grey[100],
@@ -235,7 +253,7 @@ class _Page1UserDetailsState extends State<Page1UserDetails> {
                     onTap: () => _selectTime(context, 'end'),
                   ),
                   const SizedBox(height: 16),
-                  
+
                   const Text(
                     'Dine-in Duration',
                     style: TextStyle(fontSize: 16, fontWeight: FontWeight.w500),
@@ -247,7 +265,8 @@ class _Page1UserDetailsState extends State<Page1UserDetails> {
                           title: const Text('3 hours'),
                           value: 3,
                           groupValue: provider.bookingData.dineInHours,
-                          onChanged: (value) => provider.updateDineInHours(value!),
+                          onChanged: (value) =>
+                              provider.updateDineInHours(value!),
                         ),
                       ),
                       Expanded(
@@ -255,7 +274,8 @@ class _Page1UserDetailsState extends State<Page1UserDetails> {
                           title: const Text('4 hours'),
                           value: 4,
                           groupValue: provider.bookingData.dineInHours,
-                          onChanged: (value) => provider.updateDineInHours(value!),
+                          onChanged: (value) =>
+                              provider.updateDineInHours(value!),
                         ),
                       ),
                       Expanded(
@@ -263,29 +283,31 @@ class _Page1UserDetailsState extends State<Page1UserDetails> {
                           title: const Text('5 hours'),
                           value: 5,
                           groupValue: provider.bookingData.dineInHours,
-                          onChanged: (value) => provider.updateDineInHours(value!),
+                          onChanged: (value) =>
+                              provider.updateDineInHours(value!),
                         ),
                       ),
                     ],
                   ),
                   const SizedBox(height: 16),
-                  
+
                   const Text(
                     'Additional Requests',
                     style: TextStyle(fontSize: 16, fontWeight: FontWeight.w500),
                   ),
                   CheckboxListTile(
-                    title: const Text('Birthday Celebration (+\$100)'),
+                    title: const Text('Birthday Celebration (+RM100)'),
                     value: provider.bookingData.birthdayCelebration,
-                    onChanged: (value) => provider.updateBirthdayCelebration(value!),
+                    onChanged: (value) =>
+                        provider.updateBirthdayCelebration(value!),
                   ),
                   CheckboxListTile(
-                    title: const Text('Decoration (+\$150)'),
+                    title: const Text('Decoration (+RM150)'),
                     value: provider.bookingData.decoration,
                     onChanged: (value) => provider.updateDecoration(value!),
                   ),
                   const SizedBox(height: 16),
-                  
+
                   TextFormField(
                     decoration: const InputDecoration(
                       labelText: 'Number of Guests',
@@ -293,7 +315,8 @@ class _Page1UserDetailsState extends State<Page1UserDetails> {
                       prefixIcon: Icon(Icons.group),
                     ),
                     keyboardType: TextInputType.number,
-                    initialValue: provider.bookingData.numberOfGuests.toString(),
+                    initialValue: provider.bookingData.numberOfGuests
+                        .toString(),
                     validator: (value) {
                       if (value == null || value.isEmpty) {
                         return 'Please enter number of guests';
@@ -315,7 +338,7 @@ class _Page1UserDetailsState extends State<Page1UserDetails> {
                     },
                   ),
                   const SizedBox(height: 24),
-                  
+
                   SizedBox(
                     width: double.infinity,
                     child: ElevatedButton(
@@ -327,7 +350,9 @@ class _Page1UserDetailsState extends State<Page1UserDetails> {
                             _showUserInfo = true;
                           });
                           ScaffoldMessenger.of(context).showSnackBar(
-                            const SnackBar(content: Text('Validation successful!')),
+                            const SnackBar(
+                              content: Text('Validation successful!'),
+                            ),
                           );
                         } else {
                           ScaffoldMessenger.of(context).showSnackBar(
@@ -343,10 +368,13 @@ class _Page1UserDetailsState extends State<Page1UserDetails> {
                         foregroundColor: Colors.white,
                         padding: const EdgeInsets.symmetric(vertical: 16),
                       ),
-                      child: const Text('Validate & Show Information', style: TextStyle(fontSize: 16)),
+                      child: const Text(
+                        'Validate & Show Information',
+                        style: TextStyle(fontSize: 16),
+                      ),
                     ),
                   ),
-                  
+
                   if (_showUserInfo) ...[
                     const SizedBox(height: 24),
                     Card(
@@ -359,39 +387,61 @@ class _Page1UserDetailsState extends State<Page1UserDetails> {
                           children: [
                             Text(
                               'User Information Summary',
-                              style: Theme.of(context).textTheme.titleLarge?.copyWith(
+                              style: Theme.of(context).textTheme.titleLarge
+                                  ?.copyWith(
                                     fontWeight: FontWeight.bold,
                                     color: Colors.orange[700],
                                   ),
                             ),
                             const Divider(),
                             _buildInfoRow('Name:', provider.bookingData.name),
-                            _buildInfoRow('Address:', provider.bookingData.address),
-                            _buildInfoRow('Phone:', provider.bookingData.phoneNumber),
+                            _buildInfoRow(
+                              'Address:',
+                              provider.bookingData.address,
+                            ),
+                            _buildInfoRow(
+                              'Phone:',
+                              provider.bookingData.phoneNumber,
+                            ),
                             _buildInfoRow('Email:', provider.bookingData.email),
                             _buildInfoRow(
                               'Reservation Date:',
                               provider.bookingData.reservationDate != null
-                                  ? DateFormat('MMMM dd, yyyy').format(provider.bookingData.reservationDate!)
+                                  ? DateFormat('MMMM dd, yyyy').format(
+                                      provider.bookingData.reservationDate!,
+                                    )
                                   : 'N/A',
                             ),
                             _buildInfoRow(
                               'Reservation Time:',
-                              provider.bookingData.reservationTime?.toString() ?? 'N/A',
+                              provider.bookingData.reservationTime
+                                      ?.toString() ??
+                                  'N/A',
                             ),
                             _buildInfoRow(
                               'Dine-in Start:',
-                              provider.bookingData.dineInStartTime?.toString() ?? 'N/A',
+                              provider.bookingData.dineInStartTime
+                                      ?.toString() ??
+                                  'N/A',
                             ),
                             _buildInfoRow(
                               'Dine-in End:',
-                              provider.bookingData.dineInEndTime?.toString() ?? 'N/A',
+                              provider.bookingData.dineInEndTime?.toString() ??
+                                  'N/A',
                             ),
-                            _buildInfoRow('Duration:', '${provider.bookingData.dineInHours} hours'),
-                            _buildInfoRow('Guests:', '${provider.bookingData.numberOfGuests}'),
+                            _buildInfoRow(
+                              'Duration:',
+                              '${provider.bookingData.dineInHours} hours',
+                            ),
+                            _buildInfoRow(
+                              'Guests:',
+                              '${provider.bookingData.numberOfGuests}',
+                            ),
                             _buildInfoRow(
                               'Birthday Celebration:',
-                              provider.bookingData.birthdayCelebration ? 'Yes' : 'No',
+                              provider.bookingData.birthdayCelebration
+                                  ? 'Yes'
+                                  : 'No',
                             ),
                             _buildInfoRow(
                               'Decoration:',
@@ -402,7 +452,7 @@ class _Page1UserDetailsState extends State<Page1UserDetails> {
                       ),
                     ),
                   ],
-                  
+
                   const SizedBox(height: 24),
                   SizedBox(
                     width: double.infinity,
@@ -415,7 +465,9 @@ class _Page1UserDetailsState extends State<Page1UserDetails> {
                         } else {
                           ScaffoldMessenger.of(context).showSnackBar(
                             const SnackBar(
-                              content: Text('Please complete all required fields first'),
+                              content: Text(
+                                'Please complete all required fields first',
+                              ),
                               backgroundColor: Colors.red,
                             ),
                           );
@@ -426,7 +478,10 @@ class _Page1UserDetailsState extends State<Page1UserDetails> {
                         foregroundColor: Colors.white,
                         padding: const EdgeInsets.symmetric(vertical: 16),
                       ),
-                      child: const Text('Next: Select Menu Package', style: TextStyle(fontSize: 16)),
+                      child: const Text(
+                        'Next: Select Menu Package',
+                        style: TextStyle(fontSize: 16),
+                      ),
                     ),
                   ),
                   const SizedBox(height: 20),
@@ -452,9 +507,7 @@ class _Page1UserDetailsState extends State<Page1UserDetails> {
               style: const TextStyle(fontWeight: FontWeight.bold),
             ),
           ),
-          Expanded(
-            child: Text(value),
-          ),
+          Expanded(child: Text(value)),
         ],
       ),
     );

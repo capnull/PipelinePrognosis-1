@@ -43,12 +43,12 @@ class _Page4ReviewsState extends State<Page4Reviews> {
                 Text(
                   'Share Your Experience',
                   style: Theme.of(context).textTheme.headlineSmall?.copyWith(
-                        fontWeight: FontWeight.bold,
-                        color: Colors.orange[700],
-                      ),
+                    fontWeight: FontWeight.bold,
+                    color: Colors.orange[700],
+                  ),
                 ),
                 const SizedBox(height: 20),
-                
+
                 Card(
                   elevation: 2,
                   child: Padding(
@@ -60,7 +60,10 @@ class _Page4ReviewsState extends State<Page4Reviews> {
                         children: [
                           const Text(
                             'Rate your experience',
-                            style: TextStyle(fontSize: 16, fontWeight: FontWeight.w500),
+                            style: TextStyle(
+                              fontSize: 16,
+                              fontWeight: FontWeight.w500,
+                            ),
                           ),
                           const SizedBox(height: 12),
                           Center(
@@ -70,11 +73,11 @@ class _Page4ReviewsState extends State<Page4Reviews> {
                               direction: Axis.horizontal,
                               allowHalfRating: true,
                               itemCount: 5,
-                              itemPadding: const EdgeInsets.symmetric(horizontal: 4.0),
-                              itemBuilder: (context, _) => Icon(
-                                Icons.star,
-                                color: Colors.orange[700],
+                              itemPadding: const EdgeInsets.symmetric(
+                                horizontal: 4.0,
                               ),
+                              itemBuilder: (context, _) =>
+                                  Icon(Icons.star, color: Colors.orange[700]),
                               onRatingUpdate: (rating) {
                                 setState(() {
                                   _rating = rating;
@@ -95,7 +98,7 @@ class _Page4ReviewsState extends State<Page4Reviews> {
                               ),
                             ),
                           const SizedBox(height: 20),
-                          
+
                           TextFormField(
                             controller: _nameController,
                             decoration: const InputDecoration(
@@ -111,7 +114,7 @@ class _Page4ReviewsState extends State<Page4Reviews> {
                             },
                           ),
                           const SizedBox(height: 16),
-                          
+
                           TextFormField(
                             controller: _reviewController,
                             decoration: const InputDecoration(
@@ -132,12 +135,13 @@ class _Page4ReviewsState extends State<Page4Reviews> {
                             },
                           ),
                           const SizedBox(height: 20),
-                          
+
                           SizedBox(
                             width: double.infinity,
                             child: ElevatedButton(
                               onPressed: () {
-                                if (_formKey.currentState!.validate() && _rating > 0) {
+                                if (_formKey.currentState!.validate() &&
+                                    _rating > 0) {
                                   final review = Review(
                                     userName: _nameController.text,
                                     rating: _rating,
@@ -145,16 +149,18 @@ class _Page4ReviewsState extends State<Page4Reviews> {
                                     date: DateTime.now(),
                                   );
                                   provider.addReview(review);
-                                  
+
                                   _nameController.clear();
                                   _reviewController.clear();
                                   setState(() {
                                     _rating = 0;
                                   });
-                                  
+
                                   ScaffoldMessenger.of(context).showSnackBar(
                                     const SnackBar(
-                                      content: Text('Thank you for your review!'),
+                                      content: Text(
+                                        'Thank you for your review!',
+                                      ),
                                       backgroundColor: Colors.green,
                                     ),
                                   );
@@ -170,9 +176,14 @@ class _Page4ReviewsState extends State<Page4Reviews> {
                               style: ElevatedButton.styleFrom(
                                 backgroundColor: Colors.orange[700],
                                 foregroundColor: Colors.white,
-                                padding: const EdgeInsets.symmetric(vertical: 16),
+                                padding: const EdgeInsets.symmetric(
+                                  vertical: 16,
+                                ),
                               ),
-                              child: const Text('Submit Review', style: TextStyle(fontSize: 16)),
+                              child: const Text(
+                                'Submit Review',
+                                style: TextStyle(fontSize: 16),
+                              ),
                             ),
                           ),
                         ],
@@ -180,20 +191,23 @@ class _Page4ReviewsState extends State<Page4Reviews> {
                     ),
                   ),
                 ),
-                
+
                 const SizedBox(height: 32),
-                
+
                 Row(
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
                     Text(
                       'Customer Reviews',
                       style: Theme.of(context).textTheme.titleLarge?.copyWith(
-                            fontWeight: FontWeight.bold,
-                          ),
+                        fontWeight: FontWeight.bold,
+                      ),
                     ),
                     Container(
-                      padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
+                      padding: const EdgeInsets.symmetric(
+                        horizontal: 12,
+                        vertical: 6,
+                      ),
                       decoration: BoxDecoration(
                         color: Colors.orange[100],
                         borderRadius: BorderRadius.circular(20),
@@ -209,7 +223,7 @@ class _Page4ReviewsState extends State<Page4Reviews> {
                   ],
                 ),
                 const SizedBox(height: 16),
-                
+
                 if (provider.reviews.isNotEmpty) ...[
                   Card(
                     elevation: 2,
@@ -219,7 +233,9 @@ class _Page4ReviewsState extends State<Page4Reviews> {
                       child: Column(
                         children: [
                           Text(
-                            _calculateAverageRating(provider.reviews).toStringAsFixed(1),
+                            _calculateAverageRating(
+                              provider.reviews,
+                            ).toStringAsFixed(1),
                             style: const TextStyle(
                               fontSize: 48,
                               fontWeight: FontWeight.bold,
@@ -227,10 +243,8 @@ class _Page4ReviewsState extends State<Page4Reviews> {
                           ),
                           RatingBarIndicator(
                             rating: _calculateAverageRating(provider.reviews),
-                            itemBuilder: (context, index) => Icon(
-                              Icons.star,
-                              color: Colors.orange[700],
-                            ),
+                            itemBuilder: (context, index) =>
+                                Icon(Icons.star, color: Colors.orange[700]),
                             itemCount: 5,
                             itemSize: 24.0,
                           ),
@@ -248,7 +262,7 @@ class _Page4ReviewsState extends State<Page4Reviews> {
                   ),
                   const SizedBox(height: 16),
                 ],
-                
+
                 if (provider.reviews.isEmpty)
                   Card(
                     child: Padding(
@@ -256,11 +270,18 @@ class _Page4ReviewsState extends State<Page4Reviews> {
                       child: Center(
                         child: Column(
                           children: [
-                            Icon(Icons.rate_review, size: 64, color: Colors.grey[400]),
+                            Icon(
+                              Icons.rate_review,
+                              size: 64,
+                              color: Colors.grey[400],
+                            ),
                             const SizedBox(height: 16),
                             Text(
                               'No reviews yet',
-                              style: TextStyle(fontSize: 18, color: Colors.grey[600]),
+                              style: TextStyle(
+                                fontSize: 18,
+                                color: Colors.grey[600],
+                              ),
                             ),
                             const SizedBox(height: 8),
                             Text(
@@ -273,54 +294,56 @@ class _Page4ReviewsState extends State<Page4Reviews> {
                     ),
                   )
                 else
-                  ...provider.reviews.map((review) => Card(
-                        margin: const EdgeInsets.only(bottom: 12),
-                        child: Padding(
-                          padding: const EdgeInsets.all(16.0),
-                          child: Column(
-                            crossAxisAlignment: CrossAxisAlignment.start,
-                            children: [
-                              Row(
-                                mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                                children: [
-                                  Expanded(
-                                    child: Text(
-                                      review.userName,
-                                      style: const TextStyle(
-                                        fontWeight: FontWeight.bold,
-                                        fontSize: 16,
-                                      ),
+                  ...provider.reviews.map(
+                    (review) => Card(
+                      margin: const EdgeInsets.only(bottom: 12),
+                      child: Padding(
+                        padding: const EdgeInsets.all(16.0),
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Row(
+                              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                              children: [
+                                Expanded(
+                                  child: Text(
+                                    review.userName,
+                                    style: const TextStyle(
+                                      fontWeight: FontWeight.bold,
+                                      fontSize: 16,
                                     ),
                                   ),
-                                  Text(
-                                    DateFormat('MMM dd, yyyy').format(review.date),
-                                    style: TextStyle(
-                                      color: Colors.grey[600],
-                                      fontSize: 12,
-                                    ),
-                                  ),
-                                ],
-                              ),
-                              const SizedBox(height: 8),
-                              RatingBarIndicator(
-                                rating: review.rating,
-                                itemBuilder: (context, index) => Icon(
-                                  Icons.star,
-                                  color: Colors.orange[700],
                                 ),
-                                itemCount: 5,
-                                itemSize: 20.0,
-                              ),
-                              const SizedBox(height: 12),
-                              Text(
-                                review.comment,
-                                style: const TextStyle(fontSize: 14),
-                              ),
-                            ],
-                          ),
+                                Text(
+                                  DateFormat(
+                                    'MMM dd, yyyy',
+                                  ).format(review.date),
+                                  style: TextStyle(
+                                    color: Colors.grey[600],
+                                    fontSize: 12,
+                                  ),
+                                ),
+                              ],
+                            ),
+                            const SizedBox(height: 8),
+                            RatingBarIndicator(
+                              rating: review.rating,
+                              itemBuilder: (context, index) =>
+                                  Icon(Icons.star, color: Colors.orange[700]),
+                              itemCount: 5,
+                              itemSize: 20.0,
+                            ),
+                            const SizedBox(height: 12),
+                            Text(
+                              review.comment,
+                              style: const TextStyle(fontSize: 14),
+                            ),
+                          ],
                         ),
-                      )),
-                
+                      ),
+                    ),
+                  ),
+
                 const SizedBox(height: 20),
               ],
             ),

@@ -5,6 +5,7 @@ import 'pages/page1_user_details.dart';
 import 'pages/page2_menu_selection.dart';
 import 'pages/page3_payment.dart';
 import 'pages/page4_reviews.dart';
+import 'pages/landing_page.dart';
 
 void main() {
   runApp(const MyApp());
@@ -18,7 +19,7 @@ class MyApp extends StatelessWidget {
     return ChangeNotifierProvider(
       create: (context) => BookingProvider(),
       child: MaterialApp(
-        title: 'Restaurant Booking',
+        title: 'Selera Impian',
         debugShowCheckedModeBanner: false,
         theme: ThemeData(
           colorScheme: ColorScheme.fromSeed(
@@ -29,7 +30,8 @@ class MyApp extends StatelessWidget {
         ),
         initialRoute: '/',
         routes: {
-          '/': (context) => const Page1UserDetails(),
+          '/': (context) => const LandingPage(),
+          '/user_details': (context) => const Page1UserDetails(),
           '/menu': (context) => const Page2MenuSelection(),
           '/payment': (context) => const Page3Payment(),
           '/reviews': (context) => const Page4Reviews(),

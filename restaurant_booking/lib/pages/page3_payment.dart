@@ -30,7 +30,7 @@ class _Page3PaymentState extends State<Page3Payment> {
       body: Consumer<BookingProvider>(
         builder: (context, provider, child) {
           final data = provider.bookingData;
-          
+
           return SingleChildScrollView(
             padding: const EdgeInsets.all(16.0),
             child: Column(
@@ -39,12 +39,12 @@ class _Page3PaymentState extends State<Page3Payment> {
                 Text(
                   'Order Summary',
                   style: Theme.of(context).textTheme.headlineSmall?.copyWith(
-                        fontWeight: FontWeight.bold,
-                        color: Colors.orange[700],
-                      ),
+                    fontWeight: FontWeight.bold,
+                    color: Colors.orange[700],
+                  ),
                 ),
                 const SizedBox(height: 20),
-                
+
                 Card(
                   elevation: 2,
                   child: Padding(
@@ -56,56 +56,58 @@ class _Page3PaymentState extends State<Page3Payment> {
                           _buildPriceRow(
                             'Menu Package',
                             data.selectedMenuPackage!,
-                            '\$${data.basePackagePrice.toStringAsFixed(2)}',
+                            'RM${data.basePackagePrice.toStringAsFixed(2)}',
                           ),
                           const Divider(),
                         ],
-                        
+
                         _buildPriceRow(
                           'Dine-in Duration',
                           '${data.dineInHours} hours',
-                          '\$${data.dineInRatePrice.toStringAsFixed(2)}',
+                          'RM${data.dineInRatePrice.toStringAsFixed(2)}',
                         ),
                         const Divider(),
-                        
+
                         if (data.birthdayCelebration) ...[
                           _buildPriceRow(
                             'Birthday Celebration',
                             '',
-                            '\$100.00',
+                            'RM100.00',
                           ),
                         ],
-                        
+
                         if (data.decoration) ...[
-                          _buildPriceRow(
-                            'Decoration',
-                            '',
-                            '\$150.00',
-                          ),
+                          _buildPriceRow('Decoration', '', 'RM150.00'),
                         ],
-                        
+
                         if (data.birthdayCelebration || data.decoration)
                           const Divider(),
-                        
+
                         if (data.additionalMenuItems.isNotEmpty) ...[
                           const Text(
                             'Additional Menu Items:',
                             style: TextStyle(fontWeight: FontWeight.w500),
                           ),
                           const SizedBox(height: 8),
-                          ...data.additionalMenuItems.map((item) => Padding(
-                                padding: const EdgeInsets.only(left: 16.0, bottom: 4.0),
-                                child: Row(
-                                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                                  children: [
-                                    Text('• $item'),
-                                    const Text('\$50.00'),
-                                  ],
-                                ),
-                              )),
+                          ...data.additionalMenuItems.map(
+                            (item) => Padding(
+                              padding: const EdgeInsets.only(
+                                left: 16.0,
+                                bottom: 4.0,
+                              ),
+                              child: Row(
+                                mainAxisAlignment:
+                                    MainAxisAlignment.spaceBetween,
+                                children: [
+                                  Text('• $item'),
+                                  const Text('RM50.00'),
+                                ],
+                              ),
+                            ),
+                          ),
                           const Divider(),
                         ],
-                        
+
                         const SizedBox(height: 8),
                         Row(
                           mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -118,7 +120,7 @@ class _Page3PaymentState extends State<Page3Payment> {
                               ),
                             ),
                             Text(
-                              '\$${data.subtotal.toStringAsFixed(2)}',
+                              'RM${data.subtotal.toStringAsFixed(2)}',
                               style: const TextStyle(
                                 fontSize: 18,
                                 fontWeight: FontWeight.bold,
@@ -130,17 +132,17 @@ class _Page3PaymentState extends State<Page3Payment> {
                     ),
                   ),
                 ),
-                
+
                 const SizedBox(height: 24),
-                
+
                 Text(
                   'Discount Code',
-                  style: Theme.of(context).textTheme.titleLarge?.copyWith(
-                        fontWeight: FontWeight.bold,
-                      ),
+                  style: Theme.of(
+                    context,
+                  ).textTheme.titleLarge?.copyWith(fontWeight: FontWeight.bold),
                 ),
                 const SizedBox(height: 12),
-                
+
                 Card(
                   color: Colors.green[50],
                   child: Padding(
@@ -161,7 +163,7 @@ class _Page3PaymentState extends State<Page3Payment> {
                   ),
                 ),
                 const SizedBox(height: 12),
-                
+
                 Row(
                   children: [
                     Expanded(
@@ -185,7 +187,9 @@ class _Page3PaymentState extends State<Page3Payment> {
                         if (data.discountPercentage > 0) {
                           ScaffoldMessenger.of(context).showSnackBar(
                             SnackBar(
-                              content: Text('${data.discountPercentage.toInt()}% discount applied!'),
+                              content: Text(
+                                '${data.discountPercentage.toInt()}% discount applied!',
+                              ),
                               backgroundColor: Colors.green,
                             ),
                           );
@@ -201,13 +205,16 @@ class _Page3PaymentState extends State<Page3Payment> {
                       style: ElevatedButton.styleFrom(
                         backgroundColor: Colors.orange[700],
                         foregroundColor: Colors.white,
-                        padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 20),
+                        padding: const EdgeInsets.symmetric(
+                          horizontal: 24,
+                          vertical: 20,
+                        ),
                       ),
                       child: const Text('Apply'),
                     ),
                   ],
                 ),
-                
+
                 if (_discountApplied && data.discountPercentage > 0) ...[
                   const SizedBox(height: 16),
                   Card(
@@ -226,7 +233,7 @@ class _Page3PaymentState extends State<Page3Payment> {
                             ),
                           ),
                           Text(
-                            '-\$${data.discountAmount.toStringAsFixed(2)}',
+                            '-RM${data.discountAmount.toStringAsFixed(2)}',
                             style: const TextStyle(
                               fontSize: 16,
                               fontWeight: FontWeight.w500,
@@ -238,9 +245,9 @@ class _Page3PaymentState extends State<Page3Payment> {
                     ),
                   ),
                 ],
-                
+
                 const SizedBox(height: 24),
-                
+
                 Card(
                   elevation: 4,
                   color: Colors.orange[50],
@@ -248,25 +255,29 @@ class _Page3PaymentState extends State<Page3Payment> {
                     padding: const EdgeInsets.all(20.0),
                     child: Column(
                       children: [
-                        Row(
-                          mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                          children: [
-                            const Text(
-                              'TOTAL PAYMENT:',
-                              style: TextStyle(
-                                fontSize: 24,
-                                fontWeight: FontWeight.bold,
+                        Container(
+                          width: double.infinity,
+                          child: Wrap(
+                            alignment: WrapAlignment.spaceBetween,
+                            crossAxisAlignment: WrapCrossAlignment.center,
+                            children: [
+                              const Text(
+                                'TOTAL PAYMENT:',
+                                style: TextStyle(
+                                  fontSize: 20,
+                                  fontWeight: FontWeight.bold,
+                                ),
                               ),
-                            ),
-                            Text(
-                              '\$${data.totalPrice.toStringAsFixed(2)}',
-                              style: TextStyle(
-                                fontSize: 28,
-                                fontWeight: FontWeight.bold,
-                                color: Colors.orange[700],
+                              Text(
+                                'RM${data.totalPrice.toStringAsFixed(2)}',
+                                style: TextStyle(
+                                  fontSize: 24,
+                                  fontWeight: FontWeight.bold,
+                                  color: Colors.orange[700],
+                                ),
                               ),
-                            ),
-                          ],
+                            ],
+                          ),
                         ),
                         const SizedBox(height: 8),
                         Text(
@@ -280,9 +291,9 @@ class _Page3PaymentState extends State<Page3Payment> {
                     ),
                   ),
                 ),
-                
+
                 const SizedBox(height: 24),
-                
+
                 SizedBox(
                   width: double.infinity,
                   child: ElevatedButton(
@@ -296,12 +307,15 @@ class _Page3PaymentState extends State<Page3Payment> {
                       foregroundColor: Colors.white,
                       padding: const EdgeInsets.symmetric(vertical: 16),
                     ),
-                    child: const Text('Confirm Booking', style: TextStyle(fontSize: 18)),
+                    child: const Text(
+                      'Confirm Booking',
+                      style: TextStyle(fontSize: 18),
+                    ),
                   ),
                 ),
-                
+
                 const SizedBox(height: 12),
-                
+
                 SizedBox(
                   width: double.infinity,
                   child: OutlinedButton(
@@ -311,7 +325,10 @@ class _Page3PaymentState extends State<Page3Payment> {
                     style: OutlinedButton.styleFrom(
                       padding: const EdgeInsets.symmetric(vertical: 16),
                     ),
-                    child: const Text('View Reviews & Ratings', style: TextStyle(fontSize: 16)),
+                    child: const Text(
+                      'View Reviews & Ratings',
+                      style: TextStyle(fontSize: 16),
+                    ),
                   ),
                 ),
                 const SizedBox(height: 20),
@@ -345,10 +362,7 @@ class _Page3PaymentState extends State<Page3Payment> {
               ],
             ),
           ),
-          Text(
-            price,
-            style: const TextStyle(fontWeight: FontWeight.w500),
-          ),
+          Text(price, style: const TextStyle(fontWeight: FontWeight.w500)),
         ],
       ),
     );
@@ -370,13 +384,18 @@ class _Page3PaymentState extends State<Page3Payment> {
                   style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold),
                 ),
                 const SizedBox(height: 16),
-                const Text('Booking Details:', style: TextStyle(fontWeight: FontWeight.bold)),
+                const Text(
+                  'Booking Details:',
+                  style: TextStyle(fontWeight: FontWeight.bold),
+                ),
                 const SizedBox(height: 8),
                 Text('Name: ${provider.bookingData.name}'),
                 Text('Email: ${provider.bookingData.email}'),
                 Text('Package: ${provider.bookingData.selectedMenuPackage}'),
                 Text('Guests: ${provider.bookingData.numberOfGuests}'),
-                Text('Total: \$${provider.bookingData.totalPrice.toStringAsFixed(2)}'),
+                Text(
+                  'Total: RM${provider.bookingData.totalPrice.toStringAsFixed(2)}',
+                ),
                 const SizedBox(height: 12),
                 const Text(
                   'A confirmation email has been sent to your email address.',
@@ -396,7 +415,11 @@ class _Page3PaymentState extends State<Page3Payment> {
             ElevatedButton(
               onPressed: () {
                 Navigator.pop(context);
-                Navigator.pushNamedAndRemoveUntil(context, '/', (route) => false);
+                Navigator.pushNamedAndRemoveUntil(
+                  context,
+                  '/',
+                  (route) => false,
+                );
               },
               style: ElevatedButton.styleFrom(
                 backgroundColor: Colors.orange[700],
